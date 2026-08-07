@@ -1,0 +1,24 @@
+name: Supabase Keep Alive
+run-name: Keep supabase db awake
+
+on:
+  schedule:
+    # UTC时间，每天 */6:20 执行 ；一天跑4次
+    - cron: '20 */6 * * *'
+  # 允许手动点击按钮立即执行测试
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep‑alive query select 1
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          curl -s -X POST "$SUPABASE_URL/rest/v1/rpc/_exec" \
+          -H "apikey: $SUPABASE_ANON_KEY" \
+          -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+          -H "Content-Type: application/json" \
+          -d '{"sql":"select 1;"}'
