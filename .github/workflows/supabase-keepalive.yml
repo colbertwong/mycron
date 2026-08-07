@@ -17,8 +17,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          curl -s -X POST "$SUPABASE_URL/rest/v1/rpc/_exec" \
+          curl -s -X GET "$SUPABASE_URL/rest/v1/pg_schema?select=*&limit=1" \
           -H "apikey: $SUPABASE_ANON_KEY" \
-          -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-          -H "Content-Type: application/json" \
-          -d '{"sql":"select 1;"}'
+          -H "Authorization: Bearer $SUPABASE_ANON_KEY"
